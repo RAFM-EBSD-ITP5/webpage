@@ -3,18 +3,17 @@ const inputImg= document.getElementById("inputimg");
 const imgView= document.getElementById("imgview");
 
 /* change= when change happens will display on webpage*/
-inputImg.addEventListener("change",uploadImage);
+inputImg.addEventListener("change",()=>uploadImage(inputImg.files[0]));
 
 
 /* got imag efrom inupt in html*/
 
-function uploadImage(){
-	const deltaferriteimage = inputImg.files[0];
+function uploadImage(image){
 	/* location of uploaded image = inputImg.files[0 */
 	/* make image link*/
 	/*` is BACKTICK used for yrl */
 
-	let imgLink=URL.createObjectURL(inputImg.files[0]);
+	let imgLink=URL.createObjectURL(image);
 	imgView.style.backgroundImage=`url(${imgLink})`;
 	imgView.textContent="";
 	imgView.style.border=0;
@@ -28,10 +27,8 @@ function uploadImage(){
 	downloadImg.download = "deltaferriteimage.png";
 	downloadImg.hidden = false;
 	
-	sendImagetobackend(inputImg.files[0]);
-	
 }
-async function sendImagetobackend(deltaferriteimage) {
+async function sendImagetobackend() {
     /*async = gives java script a Promise. A Promise is an object representing a result that will be available later.*/ 
 	const imageinfotosend = new FormData();
 	imageinfotosend.append("imageofdf", inputImg.files[0], "deltaferriteimage.tiff");
@@ -40,6 +37,7 @@ async function sendImagetobackend(deltaferriteimage) {
 		method: "POST",
 		body: imageinfotosend,
 	});
+
 	const displayimage='https://cdn.britannica.com/36/234736-050-4AC5B6D5/Scottish-fold-cat.jpg';
 	imgView.style.backgroundImage=`url(${displayimage})`;
 
