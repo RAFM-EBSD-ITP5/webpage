@@ -15,9 +15,11 @@ function uploadImage(){
 	/*` is BACKTICK used for yrl */
 
 	let imgLink=URL.createObjectURL(inputImg.files[0]);
-	imgView.style.backgroundImage="url(${imgLink})";
+	imgView.style.backgroundImage=`url(${imgLink})`;
 	imgView.textContent="";
 	imgView.style.border=0;
+
+	
 
 	/* const can be reassigned but let can */
 
