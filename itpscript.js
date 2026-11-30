@@ -36,7 +36,7 @@ async function sendImagetobackend(deltaferriteimage) {
 	const imageinfotosend = new FormData();
 	imageinfotosend.append("imageofdf", inputImg.files[0], "deltaferriteimage.tiff");
 
-	const response = await fetch("https://sample-backend-988589084835.europe-west1.run.app", {
+	const response = await fetch("https://sample-backend-988589084835.europe-west1.run.app/docs", {
 		method: "POST",
 		body: imageinfotosend,
 	});
