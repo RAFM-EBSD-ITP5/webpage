@@ -32,7 +32,7 @@ function uploadImage(){
 async function sendImagetobackend(deltaferriteimage) {
     /*async = gives java script a Promise. A Promise is an object representing a result that will be available later.*/ 
 	const imageinfotosend = new FormData();
-	imageinfotosend.append("imageofdf", deltaferriteimage, "deltaferriteimage.png");
+	imageinfotosend.append("imageofdf", inputImg.files[0] , "deltaferriteimage.png");
 
 	const response = await fetch("https://sample-backend-988589084835.europe-west1.run.app", {
 		method: "POST",
