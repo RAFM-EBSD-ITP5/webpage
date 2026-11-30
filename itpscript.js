@@ -38,7 +38,7 @@ async function sendImagetobackend() {
 		body: imageinfotosend,
 	});
 	
-	let imgLink=URL.createObjectURL(img_inbox);
+	let imgLink=URL.createObjectURL('img_inbox');
 	imgView.style.backgroundImage=`url(${imgLink})`;
 	imgView.textContent="";
 	imgView.style.border=0;
