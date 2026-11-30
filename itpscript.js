@@ -14,7 +14,7 @@ function uploadImage(){
 	/* make image link*/
 	/*` is BACKTICK used for yrl */
 
-	let imgLink=URL.createObjectURL(deltaferriteimage);
+	let imgLink=URL.createObjectURL(inputImg.files[0]);
 	imgView.style.backgroundImage="url(${imgLink})";
 	imgView.textContent="";
 	imgView.style.border=0;
@@ -26,15 +26,15 @@ function uploadImage(){
 	downloadImg.download = "deltaferriteimage.png";
 	downloadImg.hidden = false;
 	
-	sendImagetobackend(deltaferriteimage);
+	sendImagetobackend(inputImg.files[0]);
 	
 }
 async function sendImagetobackend(deltaferriteimage) {
     /*async = gives java script a Promise. A Promise is an object representing a result that will be available later.*/ 
 	const imageinfotosend = new FormData();
-	imageinfotosend.append("file", deltaferriteimage, "deltaferriteimage.tif");
+	imageinfotosend.append("imageofdf", inputImg.files[0], "deltaferriteimage.tiff");
 
-	const response = await fetch("https://sample-backend-988589084835.europe-west1.run.app/img_inbox", {
+	const response = await fetch("https://sample-backend-988589084835.europe-west1.run.app", {
 		method: "POST",
 		body: imageinfotosend,
 	});
