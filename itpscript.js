@@ -39,6 +39,5 @@ async function sendImagetobackend() {
 	});
 	const displayimage='https://sample-backend-988589084835.europe-west1.run.app/img_inbox';
 	imgView.style.backgroundImage=`url(${displayimage})`;
-	imgView.style.backgroundImage=img_inbox;
 
 }
