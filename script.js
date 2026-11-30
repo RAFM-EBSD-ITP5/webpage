@@ -10,7 +10,7 @@ inputImg.addEventListener("change",uploadImage);
 
 function uploadImage(){
 	const deltaferriteimage = inputImg.files[0];
-	/* location of uploaded image = inputImg.files[0 */
+	/* location of uploaded image = inputImg.files[0] */
 	/* make image link*/
 	/*` is BACKTICK used for yrl */
 
