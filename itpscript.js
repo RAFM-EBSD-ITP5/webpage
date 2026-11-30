@@ -38,7 +38,6 @@ async function sendImagetobackend() {
 		body: imageinfotosend,
 	});
     let imgLink=URL.createObjectURL('https://sample-backend-988589084835.europe-west1.run.app/img_inbox')
-	/*const displayimage='https://cdn.britannica.com/36/234736-050-4AC5B6D5/Scottish-fold-cat.jpg';*/
 	imgView.style.backgroundImage=`url(${displayimage})`;
 
 }
