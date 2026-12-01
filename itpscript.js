@@ -43,4 +43,4 @@ async function sendImagetobackend() {
 	imgView.textContent="";
 	imgView.style.border=0;
 }
-}
+
