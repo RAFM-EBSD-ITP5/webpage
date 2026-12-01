@@ -38,7 +38,9 @@ async function sendImagetobackend() {
 		body: imageinfotosend,
 	});
 	
-	const resultimage  = await response.json();
-	console.log(resultimage);
-	imgView.style.backgroundImage = `url("${resultimage.image_url}")`;
+	let imgLink=URL.createObjectURL('sample-backend-988589084835.europe-west1.run.app/img_inbox');
+	imgView.style.backgroundImage=`url(${imgLink})`;
+	imgView.textContent="";
+	imgView.style.border=0;
+
 }
