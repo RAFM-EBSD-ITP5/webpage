@@ -38,7 +38,7 @@ async function sendImagetobackend() {
 		body: imageinfotosend,
 	});
 	
-	imgView.style.backgroundImage='img_box.png';
-	imgView.textContent="";
-	imgView.style.border=0;
+	const resultimage  = await response.json();
+	console.log(resultimage);
+	imgView.style.backgroundImage = `url("${resultimage.image_url}")`;
 }
