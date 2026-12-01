@@ -38,8 +38,8 @@ async function sendImagetobackend() {
 		body: imageinfotosend,
 	});
 	
-	let imgLink=URL.createObjectURL('sample-backend-988589084835.europe-west1.run.app/img_inbox');
-	imgView.style.backgroundImage=`url(${imgLink})`;
+	/* sample-backend-988589084835.europe-west1.run.app/img_inbox.png'*/
+	imgView.style.backgroundImage= 'https://d2zp5xs5cp8zlg.cloudfront.net/image-79322-800.jpg';
 	imgView.textContent="";
 	imgView.style.border=0;
 
