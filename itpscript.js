@@ -42,5 +42,4 @@ async function sendImagetobackend() {
 	imgView.style.backgroundImage= 'https://d2zp5xs5cp8zlg.cloudfront.net/image-79322-800.jpg';
 	imgView.textContent="";
 	imgView.style.border=0;
-
 }
