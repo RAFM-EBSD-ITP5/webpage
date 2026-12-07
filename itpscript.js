@@ -40,6 +40,9 @@ async function sendImagetobackend() {
 	
 	/* d2zp5xs5cp8zlg.cloudfront.net/image-79322-800.jpg*/
 	/* uploadImage(https://sample-backend-988589084835.europe-west1.run.app/img_inbox)*/
-	
+	const output = await response.json();
+	uploadImage(output.processed_image);
+
+
 }
 
