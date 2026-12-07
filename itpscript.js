@@ -39,8 +39,7 @@ async function sendImagetobackend() {
 	});
 	
 	/* d2zp5xs5cp8zlg.cloudfront.net/image-79322-800.jpg*/
-	imgView.style.backgroundImage= 'url("https://sample-backend-988589084835.europe-west1.run.app/img_inbox.png")';
-	imgView.textContent="";
-	imgView.style.border=0;
+	uploadImage(https://sample-backend-988589084835.europe-west1.run.app/img_inbox)
+	
 }
 
