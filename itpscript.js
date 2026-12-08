@@ -12,7 +12,7 @@ inputImg.addEventListener("change",()=>{
 
 /* got imag efrom inupt in html*/
 
-function displayImage(imglink){
+function displayImage(imgLink){
 	/* location of uploaded image = inputImg.files[0 */
 	/* make image link*/
 	/*` is BACKTICK used for yrl */
