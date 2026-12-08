@@ -1,11 +1,12 @@
 const inputImg= document.getElementById("inputimg");
 const imgView= document.getElementById("imgview");
+const result = document.getElementById("result");
 
 /* change= when change happens will display on webpage*/
 inputImg.addEventListener("change",()=>{
 	const file = inputImg.files[0];
 	if (!file) return;
-	showImage(URL.createObjectURL(file));
+	displayImage(URL.createObjectURL(file));
 });
 
 
@@ -50,4 +51,9 @@ async function sendImagetobackend() {
 	const output = await response.json();
 	console.log("Backend response:", output);
 	const image = formatReturn(output.processed_image);
-}	
+}
+
+const percentageresult = output.ferrite_percentage ?? output.percentage ?? output.result;
+if (percentageresult !== undefined) {
+	result.textContent = `Result: ${Number(percentageresult).toFixed(2)}%`;
+}
