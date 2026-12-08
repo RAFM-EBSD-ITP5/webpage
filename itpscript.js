@@ -1,19 +1,21 @@
-const imageArea= document.getElementById("imagearea");
 const inputImg= document.getElementById("inputimg");
 const imgView= document.getElementById("imgview");
 
 /* change= when change happens will display on webpage*/
-inputImg.addEventListener("change",()=>uploadImage(inputImg.files[0]));
+inputImg.addEventListener("change",()=>{
+	const file = inputImg.files[0];
+	if (!file) return;
+	showImage(URL.createObjectURL(file));
+});
 
 
 /* got imag efrom inupt in html*/
 
-function uploadImage(image){
+function displayImage(image){
 	/* location of uploaded image = inputImg.files[0 */
 	/* make image link*/
 	/*` is BACKTICK used for yrl */
 
-	let imgLink=URL.createObjectURL(image);
 	imgView.style.backgroundImage=`url(${imgLink})`;
 	imgView.textContent="";
 	imgView.style.border=0;
@@ -28,6 +30,14 @@ function uploadImage(image){
 	downloadImg.hidden = false;
 	
 }
+
+function formatReturn(data) {
+	if (!data) return null;
+		/* two lines is or */
+	if (data.startsWith("data:") || data.startsWith("http")) return data;
+	return `data:image/png;base64,${data}`;
+}
+
 async function sendImagetobackend() {
     /*async = gives java script a Promise. A Promise is an object representing a result that will be available later.*/ 
 	const imageinfotosend = new FormData();
@@ -37,12 +47,7 @@ async function sendImagetobackend() {
 		method: "POST",
 		body: imageinfotosend,
 	});
-	
-	/* d2zp5xs5cp8zlg.cloudfront.net/image-79322-800.jpg*/
-	/* uploadImage(https://sample-backend-988589084835.europe-west1.run.app/img_inbox)*/
-	const output = await response;
-	uploadImage(output);
-
-
-}
-
+	const output = await response.json();
+	console.log("Backend response:", output);
+	const image = formatReturn(output.processed_image);
+}	
