@@ -6,6 +6,7 @@ const result = document.getElementById("result");
 inputImg.addEventListener("change",()=>{
 	const file = inputImg.files[0];
 	displayImage(URL.createObjectURL(file));
+
 });
 
 
@@ -31,12 +32,7 @@ function displayImage(imgLink){
 	
 }
 
-function formatReturn(data) {
-	if (!data) return null;
-		/* two lines is or */
-	if (data.startsWith("data:") || data.startsWith("http")) return data;
-	return `data:image/png;base64,${data}`;
-}
+
 
 async function sendImagetobackend() {
     /*async = gives java script a Promise. A Promise is an object representing a result that will be available later.*/ 
@@ -47,9 +43,8 @@ async function sendImagetobackend() {
 		method: "POST",
 		body: imageinfotosend,
 	});
-	const output = await response.json();
-	console.log("Backend response:", output);
-	const image = formatReturn(output.processed_image);
+	const imageBlob = await response.blob();
++	displayImage(URL.createObjectURL(imageBlob));
 }
 
 const percentageresult = output.ferrite_percentage ?? output.percentage ?? output.result;
