@@ -5,7 +5,6 @@ const result = document.getElementById("result");
 /* change= when change happens will display on webpage*/
 inputImg.addEventListener("change",()=>{
 	const file = inputImg.files[0];
-	if (!file) return;
 	displayImage(URL.createObjectURL(file));
 });
 
