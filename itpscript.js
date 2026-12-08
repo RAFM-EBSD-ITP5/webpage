@@ -23,12 +23,12 @@ function displayImage(imgLink){
 
 	
 
-	/* const can be reassigned but let can */
+	/* const can be reassigned but let can 
 
 	const downloadImg = document.getElementById("downloadImage");
 	downloadImg.href = imgLink;
 	downloadImg.download = "deltaferriteimage.png";
-	downloadImg.hidden = false;
+	downloadImg.hidden = false;*/
 	
 }
 
