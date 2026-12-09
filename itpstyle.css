@@ -34,14 +34,18 @@ h3{
 
 a{
   margin-inline: 10px;
-  color: #8b4df7
+  color: #8b4df7;
+  border: 4px solid  #8b4df7;
+  padding: 8px;
+  border-radius: 13px;
+  border-style: outset;
 }
 a:hover {
   background-color: #8b4df7;
   color: #efe6ff;
-  border: 7px solid  #8b4df7;
+  border: 3px solid  #8b4df7;
   border-radius: 13px;
-}
+  border-style: inset;
 .result{
 display: flex;
 align-items: center;
