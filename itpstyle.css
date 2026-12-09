@@ -32,16 +32,16 @@ h3{
   margin-inline: 50px;
   color: #8b4df7}
 
-h4{
+a{
   margin-inline: 10px;
-  color: #8b4df7}
-h4:hover {
+  color: #8b4df7
+}
+a:hover {
   background-color: #8b4df7;
   color: #efe6ff;
   border: 2px solid  #8b4df7;
   border-radius: 2px;
 }
-
 .result{
 display: flex;
 align-items: center;
