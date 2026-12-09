@@ -53,7 +53,7 @@ async function sendImagetobackend() {
 		const map = form.get("im_pm_df");
 
 	
-+	displayImage(URL.createObjectURL(display));
+	displayImage(URL.createObjectURL(display));
 	downloadImage(URL.createObjectURL(map));
 
 	result.textContent = `Result: ${Number(percentageresult).toFixed(0)}%`;
