@@ -21,16 +21,18 @@ function displayImage(imgLink){
 	imgView.textContent="";
 	imgView.style.border=0;
 
-	
+}	
 
-	/* const can be reassigned but let can 
+	/* const can be reassigned but let can */
 
+
+function DownloadResults(imgLink){
 	const downloadImg = document.getElementById("downloadImage");
 	downloadImg.href = imgLink;
 	downloadImg.download = "deltaferriteimage.png";
-	downloadImg.hidden = false;*/
-	
+	downloadImg.hidden = false;
 }
+
 
 
 
@@ -43,11 +45,17 @@ async function sendImagetobackend() {
 		method: "POST",
 		body: imageinfotosend,
 	});
-	const imageBlob = await response.blob();
-+	displayImage(URL.createObjectURL(imageBlob));
-}
 
-const percentageresult = output.ferrite_percentage ?? output.percentage ?? output.result;
-if (percentageresult !== undefined) {
-	result.textContent = `Result: ${Number(percentageresult).toFixed(2)}%`;
+	const form = await response.formData();
+
+		const display= form.get("inp_img_base64");
+		const percentageresult= form.get("img_props");
+		const map = form.get("im_pm_df");
+
+	
++	displayImage(URL.createObjectURL(display));
+	downloadImage(URL.createObjectURL(map));
+
+	result.textContent = `Result: ${Number(percentageresult).toFixed(0)}%`;
+
 }
