@@ -26,7 +26,17 @@ function displayImage(imgLink){
 
 	/* const can be reassigned but let can */
 
-
+function downloadImage(mapdata){
+	const bytes = atob(mapdata.split(",")[1]);  /*base64 to binary*/
+	const array = new Uint8Array(bytes.length); /*binary in array*/
+	for (let i = 0; i < bytes.length; i++) array[i] = bytes.charCodeAt(i);
+	const map = new Blob([array], { type: "image/png" });
+	const downloadImg = document.getElementById("downloadImage");
+	downloadImg.href = URL.createObjectURL(map);
+	downloadImg.download = "deltaferritemap.png";
+	downloadImg.hidden = false;
+	
+}
 
 
 
@@ -48,6 +58,7 @@ async function sendImagetobackend() {
 
 	
 	displayImage(`data:image/png;base64,${display}`);
+	downloadImage(`data:image/png;base64,${map}`);
 
 	const percentage = atob(percentageresult).match(/[\d.]+/)[0];
 	result.textContent = `Result: ${Number(percentage).toFixed(2)}%`;
