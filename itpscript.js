@@ -48,7 +48,6 @@ async function sendImagetobackend() {
 
 	
 	displayImage(`data:image/png;base64,${display}`);
-	downloadImage(`data:image/png;base64,${map}`);
 
 	const percentage = atob(percentageresult).match(/[\d.]+/)[0];
 	result.textContent = `Result: ${Number(percentage).toFixed(2)}%`;
