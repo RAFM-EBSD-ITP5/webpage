@@ -7,7 +7,7 @@ body {
     margin-inline: 50px;
    background-color: #efe6ff;
   font-family:source serif;
-  Border-inline: 2px dashed purple;
+  border-inline: 2px dashed purple;
   border-spacing: 15px;
 }
 
@@ -43,6 +43,7 @@ h3{
 
 
 a{
+  text-decoration: none;
   margin-inline: 10px;
   color: #8b4df7;
   border: 4px solid  #8b4df7;
