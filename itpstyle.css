@@ -4,11 +4,12 @@
   justify-content: center;
 }
 body {
-    margin-inline: 50px;
-   background-color: #efe6ff;
+  margin-inline: 50px;
+  background-color: #efe6ff;
   font-family:source serif;
   border-inline: 2px dashed purple;
   border-spacing: 15px;
+  min-height: 98vh;
 }
 
 
